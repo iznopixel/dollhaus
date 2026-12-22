@@ -2,7 +2,7 @@ import type {SceneDocument,Material,SceneObject,Vec2,Vec3} from './types';
 export const uid=()=>crypto.randomUUID();
 export const material=(name:string,base_color:string):Material=>({name,category:'finish',base_color,roughness:.8,metalness:0,opacity:1,texture_asset_id:null,normal_asset_id:null,texture_repeat:[1,1],texture_rotation:0});
 export function empty():SceneDocument{return {schema_version:1,units:'meters',levels:[],rooms:[],walls:[],openings:[],stairs:[],objects:[],materials:{},environment:{ambient_intensity:.7,sunlight_intensity:1.2,sunlight_direction:[5,8,3],background_color:'#f2eee7',environment_asset_id:null},editor:{grid_size:.3048,snap_enabled:true,snap_increment:.0254}}}
-export const sizes:Record<string,Vec3>={Sofa:[2.2,.85,.9],Chair:[.7,.85,.75],Bed:[1.6,.65,2.1],Table:[1.4,.75,.8],Rug:[2,.015,2.7],Cabinet:[1,.9,.55]};
+export const sizes:Record<string,Vec3>={Sofa:[2.2,.85,.9],Chair:[.7,.85,.75],Bed:[1.524,.65,2.032],Table:[1.4,.75,.8],Rug:[2,.015,2.7],Cabinet:[1,.9,.55],Lamp:[.4,1.5,.4]};
 export function object(category:string,level_id:string,material_id:string):SceneObject{return {id:uid(),level_id,room_id:null,catalog_item_id:null,name:category,category,position:[0,0,0],rotation:[0,0,0],dimensions:[...(sizes[category]||[1,1,1])] as Vec3,model_asset_id:null,geometry:{},material_slots:{main:material_id},visible:true,locked:false,metadata:{}}}
 export function addRoom(d:SceneDocument,level_id:string,width=5,depth=4,x=0,z=0){
  const paint=uid(),floor=uid(); d.materials[paint]=material('Warm white','#e9dfcf');d.materials[floor]=material('Oak','#bc956e');

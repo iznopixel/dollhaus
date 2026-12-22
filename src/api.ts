@@ -12,7 +12,9 @@ async function request<T>(base:string|undefined,path:string,method='GET',body?:u
  if(!res.ok)throw new ApiError(res.status,data?.error?.message||data?.message||'Request failed');
  return data as T;
 }
+export interface ProductDraft {name:string;dimensions:[number,number,number]|null;category?:string;color?:string;source_url:string;warnings?:string[]}
 export const backend={
+ inspectProduct:(url:string)=>request<ProductDraft>(api,'/catalog/inspect-url','POST',{url}),
  login:(email:string,password:string)=>request<{authToken:string;user?:User}>(auth,'/auth/login','POST',{email,password}),
  signup:(email:string,password:string,display_name:string)=>request<{authToken:string;user?:User}>(auth,'/auth/signup','POST',{email,password,display_name}),
  me:()=>request<User>(auth,'/auth/me'),
